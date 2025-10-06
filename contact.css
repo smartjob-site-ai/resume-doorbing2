@@ -1,0 +1,164 @@
+@charset "utf-8";
+@font-face {
+    font-family: f17;
+    src: url("font/pixelboy-BMitra 17.ttf");
+}
+
+/* Reset عمومی */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: f17;
+    background-color: #fff;
+    color: #333;
+    direction: rtl;
+}
+
+header {
+    background-color: #ff0000;
+    color: white;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #fff;
+    border-bottom: 2px solid #ff0000;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ff0000;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #ff0000;
+    color: white;
+}
+
+.contact-container {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.contact-container h1 {
+    color: #ff0000;
+    margin-bottom: 20px;
+}
+
+.contact-container p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    background-color: #ff0000;
+    padding: 15px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.contact-link:hover {
+    background-color: #cc0000;
+}
+
+.contact-link img {
+    margin-left: 10px;
+    width: 24px;
+    height: 24px;
+}
+
+footer {
+    background-color: #ff0000;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+}
+
+/* مدیا کوئری برای دستگاه‌های موبایل */
+@media (max-width: 600px) {
+    .contact-container {
+        padding: 30px 10px;
+    }
+
+    .contact-container h1 {
+        font-size: 24px; /* کاهش اندازه عنوان */
+    }
+
+    .contact-container p {
+        font-size: 16px; /* کاهش اندازه متن */
+    }
+
+    .contact-links {
+        flex-direction: column;
+    }
+
+    .contact-link {
+        width: 100%; /* عرض کامل برای لینک‌ها */
+        padding: 10px; /* کاهش padding */
+    }
+}
+
+/* مدیا کوئری برای تبلت‌ها */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .contact-container {
+        padding: 40px 20px;
+    }
+
+    .contact-container h1 {
+        font-size: 26px; /* کمی بزرگتر کردن عنوان */
+    }
+
+    .contact-container p {
+        font-size: 18px; /* نگه داشتن اندازه متن */
+    }
+
+    .contact-links {
+        flex-direction: row;
+    }
+
+    .contact-link {
+        padding: 12px 15px; /* تغییر padding برای تبلت */
+    }
+}
+
+/* مدیا کوئری برای دسکتاپ */
+@media (min-width: 1025px) {
+    .contact-container {
+        padding: 50px 20px; /* حفظ padding برای دسکتاپ */
+    }
+
+    .contact-container h1 {
+        font-size: 28px; /* بزرگتر کردن عنوان */
+    }
+
+    .contact-container p {
+        font-size: 18px; /* نگه داشتن اندازه متن */
+    }
+
+    .contact-link {
+        padding: 15px 20px; /* تغییر padding به حالت اصلی */
+    }
+}

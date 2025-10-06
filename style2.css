@@ -1,0 +1,192 @@
+@charset "utf-8";
+@font-face {
+    font-family: f17;
+    src: url("font/pixelboy-BMitra 17.ttf");
+}
+
+/* Reset عمومی */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: f17;
+    background-color: #fff;
+    color: #333;
+    direction: rtl;
+}
+
+header {
+    background-color: #ff0000;
+    color: white;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #fff;
+    border-bottom: 2px solid #ff0000;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ff0000;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #ff0000;
+    color: white;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #f9f9f9;
+}
+
+.hero h1 {
+    color: #ff0000;
+    margin-bottom: 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s;
+    padding: 10px;
+}
+
+.product:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product img {
+    width: 100%;
+    height: auto;
+}
+
+.product h3 {
+    color: #ff0000;
+    margin: 10px 0;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    display: inline-block;
+}
+
+.btn-details {
+    background-color: #ff0000;
+    color: white;
+    flex: 2;
+    margin-left: 10px;
+}
+
+.btn-details:hover {
+    background-color: #cc0000;
+}
+
+.btn-buy {
+    background-color: #f9f9f9;
+    color: #ff0000;
+    flex: 1;
+    border: 1px solid #ff0000;
+}
+
+.btn-buy:hover {
+    background-color: #ff0000;
+    color: white;
+}
+
+footer {
+    background-color: #ff0000;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+}
+
+/* مدیا کوئری برای دستگاه‌های موبایل */
+@media (max-width: 600px) {
+    .hero {
+        padding: 30px 10px; /* کاهش padding در hero */
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr); /* نمایش دو کادر در کنار هم */
+        gap: 10px; /* کاهش فاصله بین کادرها */
+        padding: 10px; /* کاهش padding برای نمایش بهتر */
+    }
+
+    .product {
+        padding: 10px 5px; /* کاهش padding برای محصولات */
+    }
+
+    .product h3 {
+        font-size: 20px; /* کاهش اندازه عنوان محصول */
+    }
+
+    .btn {
+        padding: 8px 10px; /* کاهش padding دکمه‌ها */
+    }
+}
+
+/* مدیا کوئری برای تبلت‌ها */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .products {
+        padding: 20px; /* تنظیم padding */
+    }
+
+    .product {
+        padding: 15px; /* حفظ padding */
+    }
+
+    .btn {
+        padding: 10px 12px; /* تغییر padding دکمه‌ها */
+    }
+
+    .hero h1 {
+        font-size: 28px; /* بزرگتر کردن عنوان برای تبلت */
+    }
+}
+
+/* مدیا کوئری برای دسکتاپ */
+@media (min-width: 1025px) {
+    .products {
+        padding: 20px; /* حفظ padding */
+    }
+
+    .hero {
+        padding: 50px 20px; /* حفظ padding برای دسکتاپ */
+    }
+
+    .product h3 {
+        font-size: 24px; /* بزرگتر کردن عنوان برای دسکتاپ */
+    }
+}

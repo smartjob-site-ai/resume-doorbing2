@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبد خرید</title>
+<link href="Shopping cart.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <header>
+        <h1>سبد خرید شما</h1>
+    </header>
+    <div class="cart-container">
+        <div class="cart-header">
+            <h2>محصولات انتخابی شما</h2>
+        </div>
+        <div class="cart-items">
+            <div class="cart-item">
+                <img src="images/product1.jpg" alt="محصول 1">
+                <div class="item-info">
+                    <div class="item-title">نام محصول 1</div>
+                    <div class="item-price">50,000 تومان</div>
+                </div>
+                <div class="item-controls">
+                    <button class="btn decrease">-</button>
+                    <input type="number" class="quantity" value="1" min="1">
+                    <button class="btn increase">+</button>
+                </div>
+            </div>
+
+            <div class="cart-item">
+                <img src="images/product2.jpg" alt="محصول 2">
+                <div class="item-info">
+                    <div class="item-title">نام محصول 2</div>
+                    <div class="item-price">30,000 تومان</div>
+                </div>
+                <div class="item-controls">
+                    <button class="btn decrease">-</button>
+                    <input type="number" class="quantity" value="1" min="1">
+                    <button class="btn increase">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="total">
+            <span>مجموع:</span>
+            <span>80,000 تومان</span>
+        </div>
+        <div class="checkout">
+            <button class="btn btn-checkout" style="font-family: f17">پرداخت نهایی</button>
+        </div>
+    </div>
+
+    <script>
+        const decreaseButtons = document.querySelectorAll('.decrease');
+        const increaseButtons = document.querySelectorAll('.increase');
+        const quantities = document.querySelectorAll('.quantity');
+        const totalPriceElement = document.querySelector('.total span:last-child');
+
+        const prices = [50000, 30000]; // قیمت‌های محصولات
+
+        function updateTotal() {
+            let total = 0;
+            quantities.forEach((input, index) => {
+                total += prices[index] * parseInt(input.value, 10);
+            });
+            totalPriceElement.textContent = `${total.toLocaleString()} تومان`;
+        }
+
+        decreaseButtons.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                if (quantities[index].value > 1) {
+                    quantities[index].value--;
+                    updateTotal();
+                }
+            });
+        });
+
+        increaseButtons.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                quantities[index].value++;
+                updateTotal();
+            });
+        });
+
+        quantities.forEach((input) => {
+            input.addEventListener('change', updateTotal);
+        });
+    </script>
+</body>
+</html>

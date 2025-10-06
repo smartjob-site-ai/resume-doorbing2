@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهده جزئیات محصول</title>
+
+<link href="Description.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <header>
+        <h1 style="text-align: center; background-color: #ff0000; color: white; padding: 10px 0;">مشاهده جزئیات محصول</h1>
+    </header>
+
+    <div class="container">
+        <!-- بخش رسانه -->
+        <div class="media-section">
+            <div class="main-display" id="mainDisplay">
+                <img src="img/+ (1).webp" alt="تصویر اصلی" id="mainImage" class="active">
+                <video id="mainVideo" controls>
+                    <source src="https://via.placeholder.com/400" type="video/mp4">
+                    مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+                </video>
+            </div>
+            <div class="thumbnails" id="thumbnails">
+                <img src="img/+ (2).webp" alt="تصویر کوچک 1" onclick="changeMainMedia(this, 'image')">
+                <img src="img/+ (3).webp" alt="تصویر کوچک 2" onclick="changeMainMedia(this, 'image')">
+                <img src="img/+ (4).webp" alt="تصویر کوچک 3" onclick="changeMainMedia(this, 'image')">
+                <video onclick="changeMainMedia(this, 'video')" style="width: 80px; height: 80px; border-radius: 5px" autoplay>
+                    <source src="vid/vid 1.mp4" type="video/mp4">
+                </video>
+            </div>
+            <button class="add-to-cart" style="font-family: f17">افزودن به سبد خرید</button>
+        </div>
+
+        <!-- بخش جزئیات -->
+        <div class="details-section">
+            <h2>ویژگی‌های محصول</h2>
+            <ul>
+                <li>ویژگی اول: توضیحات ویژگی</li>
+                <li>ویژگی دوم: توضیحات ویژگی</li>
+                <li>ویژگی سوم: توضیحات ویژگی</li>
+                <li>ویژگی چهارم: توضیحات ویژگی</li>
+                <li>ویژگی پنجم: توضیحات ویژگی</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- نظرات خریداران -->
+    <div class="reviews">
+        <h2>نظرات خریداران</h2>
+
+        <div class="review">
+            <h4>کاربر 1</h4>
+            <p>محصول بسیار عالی بود، از کیفیت آن راضی هستم.</p>
+        </div>
+
+        <div class="review">
+            <h4>کاربر 2</h4>
+            <p>تحویل سریع و کیفیت خوب. پیشنهاد می‌کنم.</p>
+        </div>
+
+        <div class="review">
+            <h4>کاربر 3</h4>
+            <p>مشکلی نداشت و به خوبی کار می‌کند.</p>
+        </div>
+
+        <div class="review">
+            <h4>کاربر 4</h4>
+            <p>طراحی و ظاهر خیلی خوب است.</p>
+        </div>
+
+        <div class="review">
+            <h4>کاربر 5</h4>
+            <p>ارزش خرید بالایی دارد. از خریدم راضی‌ام.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 فروشگاه دوربین مداربسته. تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <script>
+        function changeMainMedia(element, type) {
+            const mainImage = document.getElementById('mainImage');
+            const mainVideo = document.getElementById('mainVideo');
+
+            if (type === 'image') {
+                mainVideo.classList.remove('active');
+                mainImage.classList.add('active');
+                mainImage.src = element.src;
+            } else if (type === 'video') {
+                mainImage.classList.remove('active');
+                mainVideo.classList.add('active');
+                mainVideo.src = element.querySelector('source').src;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+@font-face {
+    font-family: f17;
+    src: url("font/pixelboy-BMitra 17.ttf");
+}
+body {
+    font-family: f17;
+    direction: rtl;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 20px;
+}
+
+.media-section {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.main-display {
+    width: 100%;
+    max-height: 400px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.main-display img,
+.main-display video {
+    max-width: 100%;
+    max-height: 100%;
+    display: none;
+}
+
+.main-display .active {
+    display: block;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+}
+
+.thumbnails img,
+.thumbnails video {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 5px;
+}
+
+.thumbnails img:hover,
+.thumbnails video:hover,
+.thumbnails img.active,
+.thumbnails video.active {
+    border-color: #ff0000;
+}
+
+.add-to-cart {
+    background-color: #ff0000;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.add-to-cart:hover {
+    background-color: #cc0000;
+}
+
+.details-section {
+    flex: 1;
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.details-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.details-section ul li {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.reviews {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.review {
+    margin-bottom: 20px;
+}
+
+.review h4 {
+    margin-bottom: 5px;
+    font-size: 16px;
+    color: #ff0000;
+}
+
+.review p {
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #ff0000;
+    color: white;
+    margin-top: 20px;
+}
+
+/* مدیا کوئری برای دستگاه‌های موبایل */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .media-section,
+    .details-section {
+        flex: none;
+        width: 100%;
+    }
+
+    .thumbnails {
+        gap: 5px;
+    }
+
+    .thumbnails img,
+    .thumbnails video {
+        width: 60px;
+        height: 60px;
+    }
+
+    .add-to-cart {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .details-section ul li {
+        font-size: 12px;
+    }
+}
+
+/* مدیا کوئری برای تبلت‌ها */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+        flex-direction: row;
+    }
+
+    .media-section {
+        flex: 2;
+    }
+
+    .details-section {
+        flex: 1;
+    }
+
+    .thumbnails {
+        gap: 10px;
+    }
+
+    .thumbnails img,
+    .thumbnails video {
+        width: 70px;
+        height: 70px;
+    }
+
+    .add-to-cart {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    .details-section ul li {
+        font-size: 14px;
+    }
+}
+
+/* مدیا کوئری برای دسکتاپ */
+@media (min-width: 1025px) {
+    .container {
+        flex-direction: row;
+    }
+
+    .media-section {
+        flex: 2;
+    }
+
+    .details-section {
+        flex: 1;
+    }
+
+    .thumbnails img,
+    .thumbnails video {
+        width: 80px;
+        height: 80px;
+    }
+
+    .add-to-cart {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .details-section ul li {
+        font-size: 14px;
+    }
+}
